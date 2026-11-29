@@ -133,7 +133,7 @@ Delivered:
 
 ### Sprint C — Production-readiness checks
 
-Status: in progress (PT-103); container healthcheck remains planned.
+Status: in progress. PT-103 merged with green master CI; PT-106 healthcheck implementation pending validation and merge.
 
 Goal: catch deployment misconfiguration before release.
 
