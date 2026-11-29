@@ -43,6 +43,20 @@ jobs:
           DJANGO_SECRET_KEY: ci-only-secret-key
         run: python manage.py check
 
+      - name: Run production deployment checks
+        env:
+          DJANGO_DEBUG: "false"
+          DJANGO_SECRET_KEY: ci-only-production-check-7nQ4xP2mR8vL5sH9kT3wB6zF1cD0aE
+          DJANGO_ALLOWED_HOSTS: tracker.example.com
+          DJANGO_SECURE_SSL_REDIRECT: "true"
+          DJANGO_SESSION_COOKIE_SECURE: "true"
+          DJANGO_CSRF_COOKIE_SECURE: "true"
+          DJANGO_SECURE_HSTS_SECONDS: "31536000"
+          DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS: "true"
+          DJANGO_SECURE_HSTS_PRELOAD: "true"
+          API_ALLOW_ANONYMOUS: "false"
+        run: python manage.py check --deploy --fail-level WARNING
+
       - name: Check for missing migrations
         env:
           DJANGO_SECRET_KEY: ci-only-secret-key

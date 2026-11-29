@@ -133,6 +133,8 @@ Delivered:
 
 ### Sprint C — Production-readiness checks
 
+Status: in progress (PT-103); container healthcheck remains planned.
+
 Goal: catch deployment misconfiguration before release.
 
 Planned:

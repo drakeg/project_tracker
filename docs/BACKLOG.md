@@ -9,6 +9,7 @@ P3 polish/future work. Size: S, M, L.
 ## Ready
 
 ### PT-103 — Add production deployment check to CI
+- Status: implementation submitted; completion requires green PR and post-merge CI.
 - Priority: P1
 - Size: M
 - Story: As an operator, I want production-oriented Django checks in CI so that
