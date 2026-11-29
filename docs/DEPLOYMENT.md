@@ -70,4 +70,4 @@ python manage.py makemigrations --check --dry-run
 python manage.py test
 ```
 
-The normal CI workflow runs the application checks and tests. A deployment pipeline should additionally run `python manage.py check --deploy` with production-like environment settings.
+CI also runs `python manage.py check --deploy --fail-level WARNING` with an isolated production-like environment: debug disabled, a disposable CI-only secret, an explicit host, HTTPS redirects, secure session and CSRF cookies, and HSTS. This check does not deploy the application or change local development defaults. Production deployments must supply their own secret and validate their actual TLS/proxy configuration.
