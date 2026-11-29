@@ -36,7 +36,13 @@ The recommended local setup uses Docker Compose.
    `8000` with your configured `APP_PORT`.
 
 The container applies the checked-in Django migrations before starting the
-development server. Stop it with `Ctrl-C`, or run `docker compose down` from
+development server. Compose probes the database-backed health endpoint on the
+configured internal port, with a 60-second migration startup grace period.
+Use `docker compose up -d --build --wait` to wait for health and
+`docker compose ps` to inspect status. The local probe requires HTTP access
+on loopback; retain `127.0.0.1` in allowed hosts. For HTTPS production, use
+a deployment-specific health probe rather than this development Compose check.
+Stop it with `Ctrl-C`, or run `docker compose down` from
 another terminal.
 
 ## Local Python setup
