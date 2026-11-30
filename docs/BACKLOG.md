@@ -8,17 +8,6 @@ P3 polish/future work. Size: S, M, L.
 
 ## Ready
 
-### PT-103 — Add production deployment check to CI
-- Status: implementation submitted; completion requires green PR and post-merge CI.
-- Priority: P1
-- Size: M
-- Story: As an operator, I want production-oriented Django checks in CI so that
-  unsafe deployment settings are caught before release.
-- Acceptance criteria:
-  - CI runs `manage.py check --deploy` with production-like settings;
-  - expected warnings are resolved or explicitly documented;
-  - normal development CI remains green.
-
 ### PT-104 — Add API-key rotation workflow
 - Priority: P1
 - Size: M
@@ -41,6 +30,7 @@ P3 polish/future work. Size: S, M, L.
   - regression tests cover any optimized paths.
 
 ### PT-106 — Add container healthcheck configuration
+- Status: implementation submitted; pending CI and merge.
 - Priority: P2
 - Size: S
 - Story: As an operator, I want Docker health status to use the application
@@ -104,6 +94,9 @@ P3 polish/future work. Size: S, M, L.
     Django/DRF stack.
 
 ## Completed
+
+### PT-103 — Add production deployment check to CI
+- Result: strict Django deployment checks run in CI; PR #180 merged and post-merge CI passed (run 46227321440).
 
 ### PT-101 — Validate tracker relationship filter IDs
 - Priority: P1
