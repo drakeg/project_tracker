@@ -8,6 +8,44 @@ P3 polish/future work. Size: S, M, L.
 
 ## Ready
 
+### PT-WL-002 — Installation branding foundation
+- Priority: P1
+- Status: implementation submitted; pending CI and merge.
+- Acceptance: persistent product/company names, administrator-only editing, default fallback, escaped rendering on tracker pages and API docs, regression tests.
+
+### PT-WL-001 — Third-party licensing and branding audit
+- Priority: P1
+- Acceptance: inventory bundled and externally loaded components; record licenses, trademark/attribution obligations, and approved branding surfaces before commercial distribution.
+
+### PT-WL-003 — Branding administration experience
+- Priority: P1
+- Acceptance: authorized administrators can edit logo, favicon, and validated theme colors, preview changes, and restore defaults without code edits.
+
+### PT-WL-004 — Unified interface
+- Priority: P1
+- Acceptance: consistent branding and navigation across all customer-facing pages and integrated tools; avoid exposed third-party shells where feasible.
+
+### PT-WL-005 — Authentication and notifications
+- Priority: P1
+- Acceptance: branded login, password reset, email templates, admin header and API schema identity; retain security and required attribution.
+
+### PT-WL-006 — Reports and exports
+- Priority: P2
+- Acceptance: generated customer documents use configured company identity and visual style.
+
+### PT-WL-007 — Customer domain
+- Priority: P2
+- Acceptance: documented domain/TLS/host configuration and verified redirect behavior.
+
+### PT-WL-008 — Branding import/export
+- Priority: P2
+- Acceptance: portable validated configuration and assets without secrets or tenant data.
+
+### PT-WL-009 — Branding consistency verification
+- Priority: P1
+- Acceptance: automated checks cover customer-facing branding surfaces, permissions, safe asset handling, and required license notices.
+
+
 ### PT-104 — Add API-key rotation workflow
 - Priority: P1
 - Size: M
@@ -28,17 +66,6 @@ P3 polish/future work. Size: S, M, L.
   - relevant hot paths are inspected;
   - eager loading is added only where it reduces real relationship queries;
   - regression tests cover any optimized paths.
-
-### PT-106 — Add container healthcheck configuration
-- Status: implementation submitted; pending CI and merge.
-- Priority: P2
-- Size: S
-- Story: As an operator, I want Docker health status to use the application
-  health endpoint so that container orchestration can detect unhealthy state.
-- Acceptance criteria:
-  - Compose healthcheck calls `/health/`;
-  - startup timing avoids false failures during migrations;
-  - Docker workflow validates the configuration.
 
 ## Needs refinement
 
@@ -94,6 +121,9 @@ P3 polish/future work. Size: S, M, L.
     Django/DRF stack.
 
 ## Completed
+
+### PT-106 — Add container healthcheck configuration
+- Result: PR #181 merged; application CI and Docker runtime health verification passed on master (runs 46384241540 and 46384241669).
 
 ### PT-103 — Add production deployment check to CI
 - Result: strict Django deployment checks run in CI; PR #180 merged and post-merge CI passed (run 46227321440).
