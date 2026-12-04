@@ -133,7 +133,7 @@ Delivered:
 
 ### Sprint C — Production-readiness checks
 
-Status: in progress. PT-103 merged with green master CI; PT-106 healthcheck implementation pending validation and merge.
+Status: completed. PT-103 and PT-106 merged; master application CI and Docker validation passed.
 
 Goal: catch deployment misconfiguration before release.
 
@@ -152,6 +152,22 @@ Planned:
 - add rotation/replacement workflow;
 - add explicit expiration tooling;
 - document incident-response steps for compromised credentials.
+
+### Sprint E — White-label foundation
+
+Status: in progress; PT-WL-002 submitted for validation. Sprint D remains queued
+for API-key lifecycle work.
+
+Goal: support customer-owned product identity for independently deployed
+installations, without requiring code changes or paid infrastructure.
+
+- Persist product and company names; expose authorized administration.
+- Audit third-party licenses and trademark obligations before distribution.
+- Follow with logo/favicon/theme assets, branded authentication and reports,
+  customer domain guidance, portable settings, and consistency tests.
+- Multi-tenant hosting is not assumed; it requires separate isolation design.
+- White-label completion requires validation across every customer-facing
+  surface and preservation of required attribution.
 
 ## Deferred / conditional roadmap
 
