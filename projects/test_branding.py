@@ -70,3 +70,22 @@ class InstallationBrandingTests(TestCase):
     def test_invalid_stored_accent_uses_safe_default(self):
         InstallationBranding.objects.create(accent_color="invalid")
         self.assertContains(self.client.get("/projects/"), "4px solid #2457A7")
+
+    def test_admin_rejects_invalid_accent(self):
+        user = get_user_model().objects.create_superuser(
+            username="color-admin", password="test-password-123"
+        )
+        self.client.force_login(user)
+        InstallationBranding.objects.create()
+        response = self.client.post(
+            "/admin/projects/installationbranding/1/change/",
+            {
+                "product_name": "Project Tracker",
+                "company_name": "",
+                "accent_color": "red",
+            },
+        )
+        self.assertContains(response, "Use #RRGGBB.")
+        self.assertEqual(
+            InstallationBranding.objects.get(pk=1).accent_color, "#2457A7"
+        )
