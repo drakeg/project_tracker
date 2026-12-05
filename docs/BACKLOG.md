@@ -8,16 +8,12 @@ P3 polish/future work. Size: S, M, L.
 
 ## Ready
 
-### PT-WL-002 — Installation branding foundation
-- Priority: P1
-- Status: implementation submitted; pending CI and merge.
-- Acceptance: persistent product/company names, administrator-only editing, default fallback, escaped rendering on tracker pages and API docs, regression tests.
-
 ### PT-WL-001 — Third-party licensing and branding audit
 - Priority: P1
 - Acceptance: inventory bundled and externally loaded components; record licenses, trademark/attribution obligations, and approved branding surfaces before commercial distribution.
 
 ### PT-WL-003 — Branding administration experience
+- Status: accent color increment submitted; logo, favicon, preview and reset remain open.
 - Priority: P1
 - Acceptance: authorized administrators can edit logo, favicon, and validated theme colors, preview changes, and restore defaults without code edits.
 
@@ -121,6 +117,9 @@ P3 polish/future work. Size: S, M, L.
     Django/DRF stack.
 
 ## Completed
+
+### PT-WL-002 — Installation branding foundation
+- Result: PR #182 merged; master CI passed (47461777743).
 
 ### PT-106 — Add container healthcheck configuration
 - Result: PR #181 merged; application CI and Docker runtime health verification passed on master (runs 46384241540 and 46384241669).
