@@ -116,7 +116,7 @@ class DeveloperAPIKeyAdmin(admin.ModelAdmin):
 
 @admin.register(InstallationBranding)
 class InstallationBrandingAdmin(admin.ModelAdmin):
-    fields = ("product_name", "company_name")
+    fields = ("product_name", "company_name", "accent_color")
 
     def has_add_permission(self, request):
         return (
