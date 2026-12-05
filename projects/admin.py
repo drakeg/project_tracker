@@ -6,6 +6,7 @@ from .models import (
     Contact,
     DeveloperAPIKey,
     DTContact,
+    InstallationBranding,
     Keyword,
     MaturityModel,
     Status,
@@ -111,3 +112,17 @@ class DeveloperAPIKeyAdmin(admin.ModelAdmin):
     list_filter = ("plan", "is_active")
     search_fields = ("name", "owner__username", "prefix")
     readonly_fields = ("prefix", "key_hash", "last_used_at", "created_at")
+
+
+@admin.register(InstallationBranding)
+class InstallationBrandingAdmin(admin.ModelAdmin):
+    fields = ("product_name", "company_name")
+
+    def has_add_permission(self, request):
+        return (
+            super().has_add_permission(request)
+            and not InstallationBranding.objects.exists()
+        )
+
+    def has_delete_permission(self, request, obj=None):
+        return False

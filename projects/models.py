@@ -164,3 +164,20 @@ class DeveloperAPIKey(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.prefix})"
+
+
+class InstallationBranding(models.Model):
+    """One branding configuration for a self-hosted installation."""
+
+    id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
+    product_name = models.CharField(max_length=100, default="Project Tracker")
+    company_name = models.CharField(max_length=100, blank=True, default="")
+
+    class Meta:
+        verbose_name_plural = "Installation branding"
+        constraints = [
+            models.CheckConstraint(condition=models.Q(id=1), name="single_branding"),
+        ]
+
+    def __str__(self):
+        return self.product_name
