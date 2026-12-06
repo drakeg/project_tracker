@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ branding.product_name }} API Documentation</title>
+  {% if branding.favicon_png %}<link rel="icon" type="image/png" href="{% url 'branding-asset' 'favicon' %}">{% endif %}
   <link
     rel="stylesheet"
     href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css"
   >
 </head>
 <body>
-  <header style="border-top: 4px solid {{ branding.accent_color }}"><h1>{{ branding.product_name }} API Documentation</h1></header>
+  <header style="border-top: 4px solid {{ branding.accent_color }}"><h1>{% if branding.logo_png %}<img src="{% url 'branding-asset' 'logo' %}" alt="" style="max-height: 40px; max-width: 160px; object-fit: contain; margin-right: 8px">{% endif %}{{ branding.product_name }} API Documentation</h1></header>
   <div id="swagger-ui"></div>
   <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
   <script>

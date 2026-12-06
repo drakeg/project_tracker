@@ -7,6 +7,7 @@
 		<meta name="description" content="">
 		<meta name="author" content="">
 		<title>{{ branding.product_name }}</title>
+		{% if branding.favicon_png %}<link rel="icon" type="image/png" href="{% url 'branding-asset' 'favicon' %}">{% endif %}
 				<link rel="stylesheet" type="text/css" href="{% static 'projects/css/bootstrap.min.css' %}" />
 		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css" integrity="sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ" crossorigin="anonymous">
 		<link rel="stylesheet" type="text/css" href="{% static 'projects/css/style.css' %}" />
@@ -19,7 +20,7 @@
 
 	<body>
 		<nav class="navbar navbar-expand-lg navbar-light bg-light" style="border-top: 4px solid {{ branding.accent_color }}">
-			<a class="navbar-brand" href="#">{{ branding.product_name }}</a>
+			<a class="navbar-brand" href="/projects/">{% if branding.logo_png %}<img src="{% url 'branding-asset' 'logo' %}" alt="" style="max-height: 40px; max-width: 160px; object-fit: contain; margin-right: 8px">{% endif %}{{ branding.product_name }}</a>
 			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
 				<span class="navbar-toggler-icon"></span>
 			</button>
