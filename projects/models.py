@@ -179,6 +179,9 @@ class InstallationBranding(models.Model):
         validators=[RegexValidator(r"\A#[0-9A-Fa-f]{6}\Z", "Use #RRGGBB.")],
     )
 
+    logo_png = models.BinaryField(blank=True, default=bytes)
+    favicon_png = models.BinaryField(blank=True, default=bytes)
+
     class Meta:
         verbose_name_plural = "Installation branding"
         constraints = [
