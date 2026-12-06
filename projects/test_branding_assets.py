@@ -77,9 +77,7 @@ class BrandingAssetTests(TestCase):
 
     def test_anonymous_cannot_upload(self):
         self.client.logout()
-        response = self.save_branding(
-            logo_upload=SimpleUploadedFile("logo.png", PNG)
-        )
+        response = self.save_branding(logo_upload=SimpleUploadedFile("logo.png", PNG))
         self.assertEqual(response.status_code, 302)
         self.assertIn("/admin/login/", response.url)
         self.branding.refresh_from_db()
