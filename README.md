@@ -248,7 +248,9 @@ then edit it as needed. Without a saved configuration the product defaults to
 Project Tracker. The tracker layout and API documentation page use the saved
 identity. Only administrators with the appropriate model permissions can edit it.
 
-This is the first white-label increment, not full rebranding: logos, favicon, additional theme controls,
+Administrators can upload or clear PNG logos (512 KiB maximum) and favicons (64 KiB maximum), with dimensions up to 2048 by 2048. Images are stored in the database and served from the application origin; no external hosting is required. Uploads are checked for PNG headers, dimensions and size, not fully decoded. Back up the database to preserve branding assets.
+
+White-label work is ongoing: additional theme controls,
 authentication screens, admin chrome, API schema metadata, exports, and
 third-party branding/licensing review remain in the roadmap.
 
