@@ -6,6 +6,7 @@ from django.views.generic import TemplateView
 from rest_framework.permissions import AllowAny
 from rest_framework.schemas import get_schema_view
 
+from projects.branding import branding_asset
 from projects.health import health
 
 schema_view = get_schema_view(
@@ -20,6 +21,7 @@ schema_view = get_schema_view(
 
 urlpatterns = [
     path("health/", health, name="health"),
+    path("branding/<str:asset>/", branding_asset, name="branding-asset"),
     path("api/projects/", include("projects.api_urls")),
     path("api-auth/", include("rest_framework.urls")),
     path("api/schema/", schema_view, name="openapi-schema"),
