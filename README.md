@@ -243,12 +243,12 @@ See:
 ## Customer branding
 
 Each independent installation can configure its product name and company name
-from Django admin under **Installation branding**. Add the configuration once,
+and a hexadecimal accent color from Django admin under **Installation branding**. Add the configuration once,
 then edit it as needed. Without a saved configuration the product defaults to
 Project Tracker. The tracker layout and API documentation page use the saved
 identity. Only administrators with the appropriate model permissions can edit it.
 
-This is the first white-label increment, not full rebranding: logos, colors,
+This is the first white-label increment, not full rebranding: logos, favicon, additional theme controls,
 authentication screens, admin chrome, API schema metadata, exports, and
 third-party branding/licensing review remain in the roadmap.
 

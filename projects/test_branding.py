@@ -40,7 +40,11 @@ class InstallationBrandingTests(TestCase):
         InstallationBranding.objects.create()
         response = self.client.post(
             "/admin/projects/installationbranding/1/change/",
-            {"product_name": "New Brand", "company_name": "New Company"},
+            {
+                "product_name": "New Brand",
+                "company_name": "New Company",
+                "accent_color": "#123456",
+            },
         )
         self.assertEqual(response.status_code, 302)
         self.assertEqual(
@@ -56,3 +60,30 @@ class InstallationBrandingTests(TestCase):
         response = self.client.get("/admin/projects/installationbranding/1/change/")
         self.assertEqual(response.status_code, 302)
         self.assertIn("/admin/login/", response.url)
+
+    def test_custom_accent_on_customer_pages(self):
+        InstallationBranding.objects.create(accent_color="#123456")
+        for path in ("/projects/", "/api/docs/"):
+            with self.subTest(path=path):
+                self.assertContains(self.client.get(path), "4px solid #123456")
+
+    def test_invalid_stored_accent_uses_safe_default(self):
+        InstallationBranding.objects.create(accent_color="invalid")
+        self.assertContains(self.client.get("/projects/"), "4px solid #2457A7")
+
+    def test_admin_rejects_invalid_accent(self):
+        user = get_user_model().objects.create_superuser(
+            username="color-admin", password="test-password-123"
+        )
+        self.client.force_login(user)
+        InstallationBranding.objects.create()
+        response = self.client.post(
+            "/admin/projects/installationbranding/1/change/",
+            {
+                "product_name": "Project Tracker",
+                "company_name": "",
+                "accent_color": "red",
+            },
+        )
+        self.assertContains(response, "Use #RRGGBB.")
+        self.assertEqual(InstallationBranding.objects.get(pk=1).accent_color, "#2457A7")

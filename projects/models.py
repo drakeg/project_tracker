@@ -2,6 +2,7 @@ import secrets
 
 from django.conf import settings
 from django.contrib.auth.hashers import check_password, make_password
+from django.core.validators import RegexValidator
 from django.db import models
 
 
@@ -172,6 +173,11 @@ class InstallationBranding(models.Model):
     id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
     product_name = models.CharField(max_length=100, default="Project Tracker")
     company_name = models.CharField(max_length=100, blank=True, default="")
+    accent_color = models.CharField(
+        max_length=7,
+        default="#2457A7",
+        validators=[RegexValidator(r"\A#[0-9A-Fa-f]{6}\Z", "Use #RRGGBB.")],
+    )
 
     class Meta:
         verbose_name_plural = "Installation branding"
