@@ -86,6 +86,4 @@ class InstallationBrandingTests(TestCase):
             },
         )
         self.assertContains(response, "Use #RRGGBB.")
-        self.assertEqual(
-            InstallationBranding.objects.get(pk=1).accent_color, "#2457A7"
-        )
+        self.assertEqual(InstallationBranding.objects.get(pk=1).accent_color, "#2457A7")
