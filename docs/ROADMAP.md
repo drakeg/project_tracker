@@ -155,7 +155,7 @@ Planned:
 
 ### Sprint E — White-label foundation
 
-Status: in progress; PT-WL-002 merged with green master CI. PT-WL-003 accent color increment pending validation. Sprint D remains queued
+Status: in progress; PT-WL-002 merged with green master CI. PT-WL-003 accent color merged with green CI; PNG logo/favicon increment pending validation. Sprint D remains queued
 for API-key lifecycle work.
 
 Goal: support customer-owned product identity for independently deployed

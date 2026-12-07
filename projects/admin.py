@@ -1,5 +1,6 @@
 from django.contrib import admin
 
+from .branding_forms import InstallationBrandingForm
 from .models import (
     Alignment,
     Comment,
@@ -116,7 +117,16 @@ class DeveloperAPIKeyAdmin(admin.ModelAdmin):
 
 @admin.register(InstallationBranding)
 class InstallationBrandingAdmin(admin.ModelAdmin):
-    fields = ("product_name", "company_name", "accent_color")
+    form = InstallationBrandingForm
+    fields = (
+        "product_name",
+        "company_name",
+        "accent_color",
+        "logo_upload",
+        "clear_logo",
+        "favicon_upload",
+        "clear_favicon",
+    )
 
     def has_add_permission(self, request):
         return (
