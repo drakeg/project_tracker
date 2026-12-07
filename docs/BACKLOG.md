@@ -13,7 +13,7 @@ P3 polish/future work. Size: S, M, L.
 - Acceptance: inventory bundled and externally loaded components; record licenses, trademark/attribution obligations, and approved branding surfaces before commercial distribution.
 
 ### PT-WL-003 — Branding administration experience
-- Status: accent color merged with green CI (47622003978); PNG logo/favicon increment submitted; preview and reset remain open.
+- Status: accent color merged with green CI (47622003978); PNG logo/favicon merged (#186); preview and reset increment submitted. Full image decoding and unsaved live preview remain open.
 - Priority: P1
 - Acceptance: authorized administrators can edit logo, favicon, and validated theme colors, preview changes, and restore defaults without code edits.
 
