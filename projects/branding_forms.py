@@ -22,10 +22,14 @@ class InstallationBrandingForm(forms.ModelForm):
         cleaned = super().clean()
         if cleaned.get("reset_branding"):
             if any(cleaned.get(field) for field in ("logo_upload", "favicon_upload")):
-                self.add_error("reset_branding", "Reset cannot be combined with uploads.")
+                self.add_error(
+                    "reset_branding", "Reset cannot be combined with uploads."
+                )
                 return cleaned
             for field in ("product_name", "company_name", "accent_color"):
-                cleaned[field] = InstallationBranding._meta.get_field(field).get_default()
+                cleaned[field] = InstallationBranding._meta.get_field(
+                    field
+                ).get_default()
             self.instance.logo_png = b""
             self.instance.favicon_png = b""
             return cleaned
