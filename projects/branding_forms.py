@@ -10,6 +10,9 @@ class InstallationBrandingForm(forms.ModelForm):
     favicon_upload = forms.FileField(required=False, help_text="PNG, up to 64 KB.")
     clear_logo = forms.BooleanField(required=False)
     clear_favicon = forms.BooleanField(required=False)
+    reset_branding = forms.BooleanField(
+        required=False, help_text="Restore all defaults and remove both saved images."
+    )
 
     class Meta:
         model = InstallationBranding
@@ -17,6 +20,19 @@ class InstallationBrandingForm(forms.ModelForm):
 
     def clean(self):
         cleaned = super().clean()
+        if cleaned.get("reset_branding"):
+            if any(cleaned.get(field) for field in ("logo_upload", "favicon_upload")):
+                self.add_error(
+                    "reset_branding", "Reset cannot be combined with uploads."
+                )
+                return cleaned
+            for field in ("product_name", "company_name", "accent_color"):
+                cleaned[field] = InstallationBranding._meta.get_field(
+                    field
+                ).get_default()
+            self.instance.logo_png = b""
+            self.instance.favicon_png = b""
+            return cleaned
         for asset, limit in (("logo", 524288), ("favicon", 65536)):
             field = f"{asset}_upload"
             upload = cleaned.get(field)

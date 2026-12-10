@@ -250,6 +250,8 @@ identity. Only administrators with the appropriate model permissions can edit it
 
 Administrators can upload or clear PNG logos (512 KiB maximum) and favicons (64 KiB maximum), with dimensions up to 2048 by 2048. Images are stored in the database and served from the application origin; no external hosting is required. Uploads are checked for PNG headers, dimensions and size, not fully decoded. Back up the database to preserve branding assets.
 
+The administration form shows a saved branding preview. Select **Reset branding** and save to restore the default product name and accent color, clear the company name, and remove both uploaded images. Reset cannot be combined with new image uploads.
+
 White-label work is ongoing: additional theme controls,
 authentication screens, admin chrome, API schema metadata, exports, and
 third-party branding/licensing review remain in the roadmap.

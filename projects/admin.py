@@ -1,4 +1,6 @@
 from django.contrib import admin
+from django.urls import reverse
+from django.utils.html import format_html
 
 from .branding_forms import InstallationBrandingForm
 from .models import (
@@ -118,6 +120,7 @@ class DeveloperAPIKeyAdmin(admin.ModelAdmin):
 @admin.register(InstallationBranding)
 class InstallationBrandingAdmin(admin.ModelAdmin):
     form = InstallationBrandingForm
+    readonly_fields = ("saved_preview",)
     fields = (
         "product_name",
         "company_name",
@@ -126,7 +129,28 @@ class InstallationBrandingAdmin(admin.ModelAdmin):
         "clear_logo",
         "favicon_upload",
         "clear_favicon",
+        "reset_branding",
+        "saved_preview",
     )
+
+    @admin.display(description="Saved branding preview")
+    def saved_preview(self, obj):
+        if not obj or obj._state.adding:
+            return "Save branding to see a preview."
+        logo = ""
+        if obj.logo_png:
+            logo = format_html(
+                '<img src="{}" alt="" style="max-height:48px;max-width:160px">',
+                reverse("branding-asset", args=["logo"]),
+            )
+        return format_html(
+            '<div style="border:1px solid #888;padding:12px">{} <strong>{}</strong>'
+            "<p>{}</p><p>Accent: {}</p></div>",
+            logo,
+            obj.product_name,
+            obj.company_name,
+            obj.accent_color,
+        )
 
     def has_add_permission(self, request):
         return (

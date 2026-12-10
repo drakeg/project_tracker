@@ -82,3 +82,34 @@ class BrandingAssetTests(TestCase):
         self.assertIn("/admin/login/", response.url)
         self.branding.refresh_from_db()
         self.assertFalse(self.branding.logo_png)
+
+    def test_saved_preview(self):
+        self.branding.product_name = "Acme Preview"
+        self.branding.logo_png = PNG
+        self.branding.save()
+        response = self.client.get(self.url)
+        self.assertContains(response, "Saved branding preview")
+        self.assertContains(response, "/branding/logo/")
+        self.assertContains(response, "Acme Preview")
+
+    def test_reset_restores_defaults(self):
+        self.branding.logo_png = PNG
+        self.branding.favicon_png = PNG
+        self.branding.save()
+        response = self.save_branding(reset_branding="on")
+        self.assertEqual(response.status_code, 302)
+        self.branding.refresh_from_db()
+        self.assertEqual(self.branding.product_name, "Project Tracker")
+        self.assertEqual(self.branding.company_name, "")
+        self.assertEqual(self.branding.accent_color, "#2457A7")
+        self.assertFalse(self.branding.logo_png)
+        self.assertFalse(self.branding.favicon_png)
+
+    def test_reset_rejects_conflicting_upload(self):
+        response = self.save_branding(
+            reset_branding="on",
+            logo_upload=SimpleUploadedFile("logo.png", PNG),
+        )
+        self.assertContains(response, "Reset cannot be combined with uploads.")
+        self.branding.refresh_from_db()
+        self.assertFalse(self.branding.logo_png)
