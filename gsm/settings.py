@@ -73,7 +73,7 @@ ROOT_URLCONF = "gsm.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "projects" / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
