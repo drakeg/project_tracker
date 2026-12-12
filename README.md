@@ -252,8 +252,10 @@ Administrators can upload or clear PNG logos (512 KiB maximum) and favicons (64 
 
 The administration form shows a saved branding preview. Select **Reset branding** and save to restore the default product name and accent color, clear the company name, and remove both uploaded images. Reset cannot be combined with new image uploads.
 
+The Django administration header and sign-in screens use the saved product name. The admin header and API sign-in page also display the configured logo when available.
+
 White-label work is ongoing: additional theme controls,
-authentication screens, admin chrome, API schema metadata, exports, and
+API schema metadata, password reset, notifications, exports, and
 third-party branding/licensing review remain in the roadmap.
 
 ## Django admin

@@ -1,0 +1,22 @@
+{% extends "rest_framework/base.html" %}
+{% block title %}Sign in | {{ branding.product_name }}{% endblock %}
+{% block branding %}
+<a class="navbar-brand" href="/projects/">{{ branding.product_name }}</a>
+{% endblock %}
+{% block body %}
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6 col-sm-offset-3">
+      <h1>Sign in to {{ branding.product_name }}</h1>
+      {% if branding.logo_png %}<img src="{% url 'branding-asset' 'logo' %}" alt="" style="max-height:64px;max-width:200px">{% endif %}
+      {% if form.errors %}<p role="alert">Unable to sign in. Check your credentials.</p>{% endif %}
+      <form method="post" action="{% url 'rest_framework:login' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
