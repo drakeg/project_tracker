@@ -11,6 +11,7 @@ from projects.branding import branding_asset
 from projects.health import health
 from projects.models import InstallationBranding
 
+
 class BrandedSchemaGenerator(SchemaGenerator):
     def get_schema(self, request=None, public=False):
         schema = super().get_schema(request=request, public=public)
