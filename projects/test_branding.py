@@ -104,3 +104,17 @@ class InstallationBrandingTests(TestCase):
         )
         self.client.force_login(user)
         self.assertContains(self.client.get("/admin/"), "Acme Workspace")
+
+    def test_schema_uses_default_product_name(self):
+        response = self.client.get("/api/schema/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["info"]["title"], "Project Tracker API")
+
+    def test_schema_reflects_updated_product_name(self):
+        branding = InstallationBranding.objects.create(product_name="Acme")
+        for name in ("Acme", "New Acme"):
+            branding.product_name = name
+            branding.save()
+            response = self.client.get("/api/schema/")
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.data["info"]["title"], f"{name} API")
