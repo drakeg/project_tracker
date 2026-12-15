@@ -22,7 +22,7 @@ P3 polish/future work. Size: S, M, L.
 - Acceptance: consistent branding and navigation across all customer-facing pages and integrated tools; avoid exposed third-party shells where feasible.
 
 ### PT-WL-005 — Authentication and notifications
-- Status: admin and API login branding merged (#189; green master CI 49454896726); dynamic schema identity submitted; password reset and notifications remain open.
+- Status: admin and API login branding merged (#189; green master CI 49454896726); dynamic schema identity merged (#193; CI 49456218975); branded password reset submitted; notification configuration remains open.
 - Priority: P1
 - Acceptance: branded login, password reset, email templates, admin header and API schema identity; retain security and required attribution.
 
