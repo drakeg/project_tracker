@@ -26,6 +26,17 @@ class BrandedSchemaGenerator(SchemaGenerator):
         return schema
 
 
+class BrandedPasswordResetView(auth_views.PasswordResetView):
+    def form_valid(self, form):
+        name = (
+            InstallationBranding.objects.filter(pk=1)
+            .values_list("product_name", flat=True)
+            .first()
+        )
+        self.extra_email_context = {"product_name": name or "Project Tracker"}
+        return super().form_valid(form)
+
+
 schema_view = get_schema_view(
     generator_class=BrandedSchemaGenerator,
     title="Project Tracker API",
@@ -44,7 +55,7 @@ urlpatterns = [
     path("api-auth/", include("rest_framework.urls")),
     path(
         "account/password-reset/",
-        auth_views.PasswordResetView.as_view(
+        BrandedPasswordResetView.as_view(
             template_name="registration/password_reset_form.html",
             email_template_name="registration/password_reset_email.html",
             subject_template_name="registration/password_reset_subject.txt",
