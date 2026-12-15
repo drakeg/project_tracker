@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ title }} | {{ branding.product_name }}{% endblock %}
+{% block extrahead %}
+{{ block.super }}
+{% if branding.favicon_png %}<link rel="icon" type="image/png" href="{% url 'branding-asset' 'favicon' %}">{% endif %}
+{% endblock %}
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}">
+    {% if branding.logo_png %}<img src="{% url 'branding-asset' 'logo' %}" alt="" style="max-height:32px;max-width:120px;vertical-align:middle">{% endif %}
+    {{ branding.product_name }}
+  </a>
+</div>
+{% endblock %}

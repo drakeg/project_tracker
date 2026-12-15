@@ -87,3 +87,20 @@ class InstallationBrandingTests(TestCase):
         )
         self.assertContains(response, "Use #RRGGBB.")
         self.assertEqual(InstallationBranding.objects.get(pk=1).accent_color, "#2457A7")
+
+    def test_branded_login_pages(self):
+        InstallationBranding.objects.create(product_name="Acme Workspace")
+        for path in ("/admin/login/", "/api-auth/login/"):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertContains(response, "Acme Workspace")
+                self.assertContains(response, 'name="csrfmiddlewaretoken"')
+                self.assertContains(response, 'name="password"')
+
+    def test_branded_admin_index(self):
+        InstallationBranding.objects.create(product_name="Acme Workspace")
+        user = get_user_model().objects.create_superuser(
+            username="site-admin", password="test-password-123"
+        )
+        self.client.force_login(user)
+        self.assertContains(self.client.get("/admin/"), "Acme Workspace")

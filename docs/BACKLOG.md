@@ -13,7 +13,7 @@ P3 polish/future work. Size: S, M, L.
 - Acceptance: inventory bundled and externally loaded components; record licenses, trademark/attribution obligations, and approved branding surfaces before commercial distribution.
 
 ### PT-WL-003 — Branding administration experience
-- Status: accent color merged with green CI (47622003978); PNG logo/favicon merged (#186); preview and reset increment submitted. Full image decoding and unsaved live preview remain open.
+- Status: accent color merged with green CI (47622003978); PNG logo/favicon merged (#186); preview and reset merged (#187). Full image decoding and unsaved live preview remain open.
 - Priority: P1
 - Acceptance: authorized administrators can edit logo, favicon, and validated theme colors, preview changes, and restore defaults without code edits.
 
@@ -22,6 +22,7 @@ P3 polish/future work. Size: S, M, L.
 - Acceptance: consistent branding and navigation across all customer-facing pages and integrated tools; avoid exposed third-party shells where feasible.
 
 ### PT-WL-005 — Authentication and notifications
+- Status: admin and API login branding submitted; schema identity, password reset and notifications remain open.
 - Priority: P1
 - Acceptance: branded login, password reset, email templates, admin header and API schema identity; retain security and required attribution.
 
