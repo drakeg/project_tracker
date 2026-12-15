@@ -28,6 +28,8 @@ python manage.py makemigrations --check --dry-run
 python manage.py test
 ```
 
+Before committing Python changes, run the pinned Ruff formatter and verify both lint and formatting. Do not rely on CI as the first formatting check. For connector-only edits without a local runtime, explicitly report that validation is pending.
+
 To apply Ruff formatting locally:
 
 ```bash
