@@ -5,11 +5,28 @@ from django.urls import include, path
 from django.views.generic import TemplateView
 from rest_framework.permissions import AllowAny
 from rest_framework.schemas import get_schema_view
+from rest_framework.schemas.openapi import SchemaGenerator
 
 from projects.branding import branding_asset
 from projects.health import health
+from projects.models import InstallationBranding
+
+
+class BrandedSchemaGenerator(SchemaGenerator):
+    def get_schema(self, request=None, public=False):
+        schema = super().get_schema(request=request, public=public)
+        if schema is not None:
+            name = (
+                InstallationBranding.objects.filter(pk=1)
+                .values_list("product_name", flat=True)
+                .first()
+            )
+            schema["info"]["title"] = f"{name or 'Project Tracker'} API"
+        return schema
+
 
 schema_view = get_schema_view(
+    generator_class=BrandedSchemaGenerator,
     title="Project Tracker API",
     description="OpenAPI schema for the project tracker REST API.",
     version="1.0.0",
