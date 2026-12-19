@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Password recovery{% endblock %} | {{ branding.product_name }}</title>
+  {% if branding.favicon_png %}<link rel="icon" type="image/png" href="{% url 'branding-asset' 'favicon' %}">{% endif %}
+  <style>
+    body { font: 16px system-ui, sans-serif; background: #f4f6f9; color: #182335; margin: 0; }
+    main { max-width: 32rem; margin: 4rem auto; padding: 2rem; background: white; border-radius: 8px; border-top: 4px solid {{ branding.accent_color }}; }
+    input { max-width: 100%; box-sizing: border-box; padding: .5rem; }
+    button { background: #243b59; color: white; border: 0; padding: .75rem 1.25rem; border-radius: 4px; cursor: pointer; }
+    a { color: #2457a7; }
+    @media (max-width: 600px) { main { margin: 1rem; padding: 1rem; } }
+  </style>
+</head>
+<body>
+<main>
+  {% if branding.logo_png %}<img src="{% url 'branding-asset' 'logo' %}" alt="" style="max-height:64px;max-width:200px">{% endif %}
+  <p><strong>{{ branding.product_name }}</strong></p>
+  {% block content %}{% endblock %}
+  <p><a href="{% url 'rest_framework:login' %}">Return to sign in</a></p>
+  {% if branding.company_name %}<small>{{ branding.company_name }}</small>{% endif %}
+</main>
+</body>
+</html>

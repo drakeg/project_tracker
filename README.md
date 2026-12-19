@@ -254,8 +254,10 @@ The administration form shows a saved branding preview. Select **Reset branding*
 
 The OpenAPI schema title also reflects the saved product name on each request. The Django administration header and sign-in screens use the saved product name. The admin header and API sign-in page also display the configured logo when available.
 
+Password recovery is available at `/account/password-reset/` and from API sign-in. It uses Django's standard expiring single-use tokens and customer-branded email subject and body. Configure a working Django email backend and trusted HTTPS host before exposing recovery in production; SMTP delivery is not configured by this feature. The confirmation page does not disclose whether an account exists.
+
 White-label work is ongoing: additional theme controls,
-password reset, notifications, exports, and
+notification delivery configuration, exports, and
 third-party branding/licensing review remain in the roadmap.
 
 ## Django admin
